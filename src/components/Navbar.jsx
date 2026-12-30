@@ -8,7 +8,7 @@ const navItems = [
   { to: '/kepengurusan', label: 'Kepengurusan' },
   { to: '/technoversary', label: 'TechnoVersary' },
   { to: '/produk', label: 'Produk' },
-  { to: '/pengumuman', label: 'Pengumuman' },
+  { to: '/rekruitmen/pengumuman', label: 'Pengumuman' },
   { to: '/aspirasi', label: 'Aspirasi' },
   { to: '/kontak', label: 'Kontak' },
 ];

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -33,7 +33,7 @@ function RouteFallback() {
 
 function App() {
   const location = useLocation()
-  const standardPages = ['/', '/tentang', '/kepengurusan', '/produk', '/kontak', '/aspirasi', '/pengumuman']
+  const standardPages = ['/', '/tentang', '/kepengurusan', '/produk', '/kontak', '/aspirasi', '/rekruitmen/pengumuman']
   const isStandalone = !standardPages.includes(location.pathname)
 
   useEffect(() => {
@@ -43,7 +43,7 @@ function App() {
       '/kepengurusan': 'Kepengurusan BPH & Divisi | HIMA TI Universitas Kuningan',
       '/produk': 'Produk & Karya Mahasiswa | HIMA TI Universitas Kuningan',
       '/aspirasi': 'Aspirasi & Masukan Mahasiswa | HIMA TI Universitas Kuningan',
-      '/pengumuman': 'Pengumuman Open Recruitment | HIMA TI Universitas Kuningan',
+      '/rekruitmen/pengumuman': 'Pengumuman Open Recruitment | HIMA TI Universitas Kuningan',
       '/kontak': 'Hubungi Kami | HIMA TI Universitas Kuningan',
       '/portal': 'Portal Pengurus | HIMA TI Universitas Kuningan',
       '/kkn-uniku-2026': 'Inventaris IPTEK HIMA-TI | HIMA TI Universitas Kuningan',
@@ -67,7 +67,7 @@ function App() {
       '/kepengurusan': 'Kenali jajaran Badan Pengurus Harian (BPH) dan Divisi-Divisi kerja HIMA TI Universitas Kuningan Kabinet Perkasa.',
       '/produk': 'Karya, inovasi, produk, dan kreativitas mahasiswa Teknik Informatika Universitas Kuningan.',
       '/aspirasi': 'Sampaikan aspirasi, kritik, saran, keluhan, dan masukan Anda untuk kemajuan Teknik Informatika Universitas Kuningan.',
-      '/pengumuman': 'Periksa hasil open recruitment kepengurusan HIMA TI Universitas Kuningan dengan NIM Anda.',
+      '/rekruitmen/pengumuman': 'Periksa hasil open recruitment kepengurusan HIMA TI Universitas Kuningan dengan NIM Anda.',
       '/kontak': 'Hubungi kami melalui email resmi, media sosial, WhatsApp, atau langsung kunjungi sekretariat kami di Kampus 2 UNIKU.',
       '/portal': 'Halaman administrasi khusus untuk pengurus HIMA TI Universitas Kuningan.',
       '/kkn-uniku-2026': 'Inventaris IPTEK HIMA-TI — perpustakaan inventaris aplikasi, website, dan AR open-source hasil karya Divisi IPTEK HIMA TI dan kontribusi mahasiswa.',
@@ -91,7 +91,8 @@ function App() {
             <Route path="/produk" element={<Produk />} />
             <Route path="/kontak" element={<Kontak />} />
             <Route path="/aspirasi" element={<Aspirasi />} />
-            <Route path="/pengumuman" element={<Pengumuman />} />
+            <Route path="/rekruitmen/pengumuman" element={<Pengumuman />} />
+            <Route path="/pengumuman" element={<Navigate to="/rekruitmen/pengumuman" replace />} />
             <Route path="/portal" element={<Portal />} />
             <Route path="/kkn-uniku-2026" element={<KKN2026 />} />
             <Route path="/technoversary" element={<TechnoversaryRedirect />} />

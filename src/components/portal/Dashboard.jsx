@@ -10,6 +10,7 @@ import ProductForm from './ProductForm';
 import AssetDigitalForm from './AssetDigitalForm';
 import ShortUrlForm from './ShortUrlForm';
 import DeleteConfirmModal from './DeleteConfirmModal';
+import OprecManager from './OprecManager';
 import useShortUrls from '../../hooks/useShortUrls';
 
 export default function Dashboard({ onLogout }) {
@@ -145,11 +146,11 @@ export default function Dashboard({ onLogout }) {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h1 className="text-xl font-bold text-green-900">Portal Pengurus</h1>
-            <p className="text-green-600 text-sm">HIMA TI - {activeTab === 'program' ? 'Kelola Program' : activeTab === 'produk' ? 'Kelola Produk' : activeTab === 'aspirasi' ? 'Kelola Aspirasi' : activeTab === 'izin_aset' ? 'Kelola Izin Aset' : activeTab === 'kelola_aset' ? 'Kelola Aset Digital' : activeTab === 'short_url' ? 'Kelola URL Pendek' : 'Kelola Pesan'}</p>
+            <p className="text-green-600 text-sm">HIMA TI - {activeTab === 'program' ? 'Kelola Program' : activeTab === 'produk' ? 'Kelola Produk' : activeTab === 'aspirasi' ? 'Kelola Aspirasi' : activeTab === 'izin_aset' ? 'Kelola Izin Aset' : activeTab === 'kelola_aset' ? 'Kelola Aset Digital' : activeTab === 'short_url' ? 'Kelola URL Pendek' : activeTab === 'oprec' ? 'Pengumuman Open Recruitment' : 'Kelola Pesan'}</p>
           </div>
 
           <div className="flex bg-green-100/50 p-1 rounded-xl overflow-x-auto whitespace-nowrap hide-scrollbar">
-            {['program', 'produk', 'aspirasi', 'pesan', 'kelola_aset', 'izin_aset', 'short_url'].map(tab => (
+            {['program', 'produk', 'aspirasi', 'pesan', 'kelola_aset', 'izin_aset', 'short_url', 'oprec'].map(tab => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
@@ -157,7 +158,7 @@ export default function Dashboard({ onLogout }) {
                   activeTab === tab ? 'bg-white text-green-800 shadow-sm' : 'text-green-600 hover:text-green-800 hover:bg-green-50/50'
                 }`}
               >
-                {tab === 'izin_aset' ? 'Izin Aset' : tab === 'kelola_aset' ? 'Kelola Aset' : tab === 'short_url' ? 'Short URL' : tab}
+                {tab === 'izin_aset' ? 'Izin Aset' : tab === 'kelola_aset' ? 'Kelola Aset' : tab === 'short_url' ? 'Short URL' : tab === 'oprec' ? 'Rekruitmen' : tab}
               </button>
             ))}
           </div>
@@ -621,6 +622,9 @@ export default function Dashboard({ onLogout }) {
             )}
           </>
         )}
+
+        {/* ===================== TAB REKRUITMEN (OPREC) ===================== */}
+        {activeTab === 'oprec' && <OprecManager />}
       </main>
 
       {/* MODALS */}

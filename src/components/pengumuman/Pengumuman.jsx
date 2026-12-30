@@ -50,7 +50,7 @@ function Confetti() {
 export default function Pengumuman() {
   const [nim, setNim] = useState('');
   const nimInputRef = useRef(null);
-  const { status, loading, error, cekHasil, reset } = useHasilOprec();
+  const { result, status, loading, error, cekHasil, reset } = useHasilOprec();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -157,11 +157,26 @@ export default function Pengumuman() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                       </svg>
                     </span>
-                    <h2 className="text-lg font-extrabold text-green-900 sm:text-xl">Selamat, kamu diterima!</h2>
+                    <div>
+                      <h2 className="text-lg font-extrabold text-green-900 sm:text-xl">Selamat, kamu diterima!</h2>
+                      {result?.divisi && (
+                        <span className="mt-1 inline-block rounded-full bg-green-600/15 px-3 py-0.5 text-xs font-bold text-green-800">
+                          Penempatan: {result.divisi}
+                        </span>
+                      )}
+                    </div>
                   </div>
                   <p className="text-sm leading-relaxed text-green-950 sm:text-base">
-                    Selamat! Peserta dengan NIM {nim.trim()} dinyatakan LOLOS seleksi dan diterima menjadi bagian dari kepengurusan HIMA TI. Selamat bergabung!
+                    Selamat! Peserta dengan NIM <span className="font-bold">{result?.nim || nim.trim()}</span> dinyatakan LOLOS seleksi dan diterima menjadi bagian dari kepengurusan HIMA TI. Selamat bergabung!
                   </p>
+                  {result?.catatan && (
+                    <div className="mt-4 rounded-xl border border-green-200/80 bg-white/80 p-3.5 text-sm text-green-900">
+                      <p className="mb-1 text-xs font-bold uppercase tracking-wider text-green-700">
+                        Informasi Lanjutan
+                      </p>
+                      <p className="whitespace-pre-line leading-relaxed">{result.catatan}</p>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -177,8 +192,16 @@ export default function Pengumuman() {
                   <h2 className="text-lg font-extrabold text-green-900 sm:text-xl">Tetap semangat, ya!</h2>
                 </div>
                 <p className="text-sm leading-relaxed text-neutral-700 sm:text-base">
-                  Mohon maaf, peserta dengan NIM {nim.trim()} belum lolos seleksi. Jangan putus asa dan tetap semangat!
+                  Mohon maaf, peserta dengan NIM <span className="font-bold">{result?.nim || nim.trim()}</span> belum lolos seleksi. Jangan putus asa dan tetap semangat!
                 </p>
+                {result?.catatan && (
+                  <div className="mt-4 rounded-xl border border-yellow-200/80 bg-white/80 p-3.5 text-sm text-neutral-700">
+                    <p className="mb-1 text-xs font-bold uppercase tracking-wider text-yellow-800">
+                      Catatan Panitia
+                    </p>
+                    <p className="whitespace-pre-line leading-relaxed">{result.catatan}</p>
+                  </div>
+                )}
               </div>
             )}
 
