@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import logo from '../../assets/logo1.png';
 import aspirasiBG from '../../assets/aspirasiBG.webp';
 import useHasilOprec from '../../hooks/useHasilOprec';
@@ -47,7 +47,53 @@ function Confetti() {
   );
 }
 
+// Waktu pengumuman dibuka. "+07:00" = WIB, jadi sama untuk pengunjung di zona waktu mana pun.
+const WAKTU_BUKA = new Date('2027-01-01T15:00:00+07:00').getTime();
+
+function useCountdown(target) {
+  const [now, setNow] = useState(() => Date.now());
+  const remaining = Math.max(0, target - now);
+  const finished = remaining === 0;
+
+  useEffect(() => {
+    if (finished) return undefined;
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [finished]);
+
+  return remaining;
+}
+
+function Countdown({ remaining }) {
+  const totalSeconds = Math.ceil(remaining / 1000);
+  const units = [
+    ['Jam', Math.floor(totalSeconds / 3600)],
+    ['Menit', Math.floor((totalSeconds % 3600) / 60)],
+    ['Detik', totalSeconds % 60],
+  ];
+
+  return (
+    <div className="mx-auto mt-8 max-w-md">
+      <div role="timer" className="grid grid-cols-3 gap-3">
+        {units.map(([label, value]) => (
+          <div key={label} className="rounded-2xl bg-green-900 px-2 py-4 text-white shadow-md">
+            <span className="block text-4xl font-extrabold tabular-nums sm:text-5xl">
+              {String(value).padStart(2, '0')}
+            </span>
+            <span className="mt-1 block text-sm font-medium text-green-100">{label}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 text-sm font-bold text-green-900">
+        Dibuka Jumat, 1 Januari 2027 pukul 15.00 WIB
+      </p>
+    </div>
+  );
+}
+
 export default function Pengumuman() {
+  const remaining = useCountdown(WAKTU_BUKA);
+  const isOpen = remaining === 0;
   const [nim, setNim] = useState('');
   const nimInputRef = useRef(null);
   const { result, status, loading, error, cekHasil, reset } = useHasilOprec();
@@ -94,58 +140,64 @@ export default function Pengumuman() {
               Pengumuman Open Recruitment Kepengurusan HIMA TI
             </h1>
             <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-neutral-600 sm:text-base">
-              Masukkan NIM yang digunakan saat pendaftaran untuk melihat hasil seleksi.
+              {isOpen
+                ? 'Masukkan NIM yang digunakan saat pendaftaran untuk melihat hasil seleksi.'
+                : 'Hasil seleksi belum dibuka. Halaman ini akan terbuka otomatis saat hitung mundur selesai.'}
             </p>
 
-            <form onSubmit={handleSubmit} className="mx-auto mt-8 max-w-md space-y-4 text-left">
-              <div>
-                <label htmlFor="nim-oprec" className="mb-2 block text-sm font-bold text-green-900">
-                  Nomor Induk Mahasiswa (NIM)
-                </label>
-                <input
-                  ref={nimInputRef}
-                  id="nim-oprec"
-                  name="nim"
-                  type="text"
-                  inputMode="numeric"
-                  pattern="[0-9]*"
-                  autoComplete="off"
-                  value={nim}
-                  onChange={(event) => setNim(event.target.value.replace(/\D/g, '').trim())}
-                  placeholder="Masukkan NIM"
-                  disabled={loading || Boolean(status)}
-                  aria-describedby={error ? 'nim-oprec-error' : undefined}
-                  className="w-full rounded-xl border border-neutral-200 bg-white/85 px-4 py-3.5 text-neutral-800 outline-none transition placeholder:text-neutral-400 focus:border-green-500 focus:ring-4 focus:ring-green-100 disabled:cursor-not-allowed disabled:bg-neutral-100"
-                />
-              </div>
+            {!isOpen ? (
+              <Countdown remaining={remaining} />
+            ) : (
+              <form onSubmit={handleSubmit} className="mx-auto mt-8 max-w-md space-y-4 text-left">
+                <div>
+                  <label htmlFor="nim-oprec" className="mb-2 block text-sm font-bold text-green-900">
+                    Nomor Induk Mahasiswa (NIM)
+                  </label>
+                  <input
+                    ref={nimInputRef}
+                    id="nim-oprec"
+                    name="nim"
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    autoComplete="off"
+                    value={nim}
+                    onChange={(event) => setNim(event.target.value.replace(/\D/g, '').trim())}
+                    placeholder="Masukkan NIM"
+                    disabled={loading || Boolean(status)}
+                    aria-describedby={error ? 'nim-oprec-error' : undefined}
+                    className="w-full rounded-xl border border-neutral-200 bg-white/85 px-4 py-3.5 text-neutral-800 outline-none transition placeholder:text-neutral-400 focus:border-green-500 focus:ring-4 focus:ring-green-100 disabled:cursor-not-allowed disabled:bg-neutral-100"
+                  />
+                </div>
 
-              {error && (
-                <p
-                  id="nim-oprec-error"
-                  role="alert"
-                  className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900"
-                >
-                  {error}
-                </p>
-              )}
+                {error && (
+                  <p
+                    id="nim-oprec-error"
+                    role="alert"
+                    className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900"
+                  >
+                    {error}
+                  </p>
+                )}
 
-              {!status && (
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-yellow-400 to-yellow-500 px-5 py-3.5 font-extrabold text-green-900 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-yellow-300 hover:to-yellow-400 hover:shadow-lg disabled:cursor-wait disabled:opacity-70"
-                >
-                  {loading ? (
-                    <>
-                      <span className="h-5 w-5 animate-spin rounded-full border-2 border-green-900/30 border-t-green-900" aria-hidden="true" />
-                      Memeriksa...
-                    </>
-                  ) : (
-                    'Cek Hasil'
-                  )}
-                </button>
-              )}
-            </form>
+                {!status && (
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-yellow-400 to-yellow-500 px-5 py-3.5 font-extrabold text-green-900 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-yellow-300 hover:to-yellow-400 hover:shadow-lg disabled:cursor-wait disabled:opacity-70"
+                  >
+                    {loading ? (
+                      <>
+                        <span className="h-5 w-5 animate-spin rounded-full border-2 border-green-900/30 border-t-green-900" aria-hidden="true" />
+                        Memeriksa...
+                      </>
+                    ) : (
+                      'Cek Hasil'
+                    )}
+                  </button>
+                )}
+              </form>
+            )}
 
             {status === 'diterima' && (
               <div className="relative mt-8 overflow-hidden rounded-2xl border border-green-200 bg-green-50/90 p-5 text-left shadow-sm animate-slide-up sm:p-6" role="status">
