@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import logo from '../../assets/logo1.png';
-import aspirasiBG from '../../assets/aspirasiBG.webp';
+import angkatanBG from '../../assets/Angkatan-2026.jpeg';
 import useHasilOprec from '../../hooks/useHasilOprec';
 
 const confettiColors = ['#15803d', '#22c55e', '#facc15', '#f59e0b', '#86efac'];
@@ -112,7 +112,7 @@ export default function Pengumuman() {
   return (
     <section className="relative min-h-screen overflow-hidden bg-neutral-950 px-4 pb-16 pt-28 sm:px-6 sm:pt-32">
       <img
-        src={aspirasiBG}
+        src={angkatanBG}
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
